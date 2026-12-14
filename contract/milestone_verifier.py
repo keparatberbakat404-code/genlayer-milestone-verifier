@@ -23,7 +23,7 @@ Design choices that matter for reuse:
 - URLs must be https and must not point at localhost or private IP ranges.
 """
 
-import hashlib
+import json
 from dataclasses import dataclass
 
 from genlayer import *
@@ -50,6 +50,13 @@ class Milestone:
     attempts: u256
     verifications: u256
     last_verifier: Address
+
+
+def _fnv1a(text: str) -> str:
+    h = 2166136261
+    for ch in text:
+        h = ((h ^ ord(ch)) * 16777619) % 4294967296
+    return format(h, "08x")
 
 
 def _clean(value: str, limit: int, field: str) -> str:
@@ -132,7 +139,7 @@ class MilestoneVerifier(gl.Contract):
             owner=gl.message.sender_address,
             title=title,
             criteria=criteria,
-            criteria_hash=hashlib.sha256(criteria.encode("utf-8")).hexdigest(),
+            criteria_hash=_fnv1a(criteria),
             evidence_url=evidence_url,
             evidence_note="",
             status="OPEN",
@@ -201,9 +208,9 @@ class MilestoneVerifier(gl.Contract):
         self.milestones[milestone_id] = milestone
 
     @gl.public.view
-    def get_milestone(self, milestone_id: u256) -> dict:
+    def get_milestone(self, milestone_id: u256) -> str:
         m = self._get(milestone_id)
-        return {
+        return json.dumps({
             "id": int(milestone_id),
             "owner": str(m.owner),
             "title": m.title,
@@ -216,25 +223,25 @@ class MilestoneVerifier(gl.Contract):
             "attempts": int(m.attempts),
             "verifications": int(m.verifications),
             "last_verifier": str(m.last_verifier),
-        }
+        })
 
     @gl.public.view
-    def list_ids(self, offset: u256, limit: u256) -> list:
+    def list_ids(self, offset: u256, limit: u256) -> str:
         start = int(offset)
         count = min(int(limit), 50)
         out = []
         for i in range(start, min(start + count, len(self.ids))):
             out.append(int(self.ids[i]))
-        return out
+        return json.dumps(out)
 
     @gl.public.view
-    def get_stats(self) -> dict:
-        return {
+    def get_stats(self) -> str:
+        return json.dumps({
             "milestones": len(self.ids),
             "accepted": int(self.total_accepted),
             "rejected": int(self.total_rejected),
             "inconclusive": int(self.total_inconclusive),
-        }
+        })
 
     def _get(self, milestone_id: u256) -> Milestone:
         if milestone_id not in self.milestones:
