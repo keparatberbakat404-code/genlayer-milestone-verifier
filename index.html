@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MilestoneProof: evidence-based milestones on GenLayer</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>MilestoneProof</h1>
+    <p class="tagline">Register a milestone, submit public evidence, and let GenLayer validators reach consensus on whether the criteria are met.</p>
+  </div>
+  <span id="mode-badge" class="badge">Demo mode</span>
+</header>
+
+<section class="stats" id="stats" aria-label="Program statistics"></section>
+
+<main>
+  <section class="card">
+    <h2>Create milestone</h2>
+    <form id="create-form">
+      <label>Title <input name="title" maxlength="160" required placeholder="Ship the public beta"></label>
+      <label>Acceptance criteria
+        <textarea name="criteria" maxlength="2000" rows="4" required placeholder="A public beta URL is live, the changelog lists the release, and CI is green."></textarea>
+      </label>
+      <label>Evidence URL <input name="evidenceUrl" type="url" required placeholder="https://example.com/release"></label>
+      <p class="hint">Criteria are fixed at creation, on-chain and in demo mode. The goalposts cannot move after evidence is submitted.</p>
+      <button type="submit">Create milestone</button>
+      <p class="error" id="create-error" role="alert"></p>
+    </form>
+  </section>
+
+  <section class="card">
+    <div class="list-head">
+      <h2>Milestones</h2>
+      <div class="filters">
+        <input id="search" type="search" placeholder="Search title or criteria">
+        <select id="verdict-filter">
+          <option value="ALL">All verdicts</option>
+          <option>PENDING</option><option>ACCEPTED</option>
+          <option>REJECTED</option><option>INCONCLUSIVE</option>
+        </select>
+      </div>
+    </div>
+    <div id="milestone-list"></div>
+  </section>
+</main>
+
+<footer>
+  <p>Central workflow: create, submit evidence, verify by validator consensus, re-submit if rejected. Contract: <code>contract/milestone_verifier.py</code>. In demo mode verdicts are simulated locally and labelled as such; set the contract address in <code>frontend/config.js</code> after deploying in GenLayer Studio for live mode.</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
