@@ -65,6 +65,7 @@ node --test tests/app-core.test.mjs
 
 ## Status
 
-Demo mode works end to end today. Live mode needs one deployment: paste the
-contract into GenLayer Studio, deploy, and put the address in
-`frontend/config.js`. Steps and honest limits are in `docs/DEPLOY.md`.
+Deployed on GenLayer Studionet (chain 61999) at
+`0x3d70df8D7343Baa6A1A151EFaaBd6365dff5f67d`, wired in `frontend/config.js`.
+Deployment record and smoke test are in `docs/DEPLOYED.md`. Demo mode also
+works end to end locally. Steps and honest limits are in `docs/DEPLOY.md`.

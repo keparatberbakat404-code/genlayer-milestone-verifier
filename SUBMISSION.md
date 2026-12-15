@@ -1,7 +1,6 @@
 # Portal submission: Projects
 
-Category: Projects (20 to 4,000 pts). Fill the two links after publishing,
-everything else is ready to paste.
+Category: Projects (20 to 4,000 pts). Ready to paste.
 
 Title: MilestoneProof: evidence-based milestone verification on GenLayer
 
@@ -15,7 +14,8 @@ consensus on a single verdict, ACCEPTED, REJECTED, or INCONCLUSIVE. If the
 evidence falls short, the owner re-submits and the attempt history stays
 public. The web app provides the program dashboard with verdict statistics,
 search, and filtering, and the whole create, submit, verify, re-submit loop
-works in demo mode today, with live mode one Studio deployment away.
+works in demo mode today, and the contract is deployed live on GenLayer
+Studionet at 0x3d70df8D7343Baa6A1A151EFaaBd6365dff5f67d.
 
 Why GenLayer: deciding whether messy real-world evidence satisfies criteria
 written in plain language is exactly what Intelligent Contracts are for. The
@@ -26,10 +26,11 @@ agree only on the same label, so consensus never depends on matching
 free-text explanations.
 
 Links:
-- Repository: <paste public repo URL>
-- Live app: <paste deployed frontend URL, or repo frontend folder>
-- Contract: contract/milestone_verifier.py in the repository, deployable in
-  GenLayer Studio with no constructor arguments.
+- Repository: https://github.com/keparatberbakat404-code/genlayer-milestone-verifier
+- Live app: https://rawcdn.githack.com/keparatberbakat404-code/genlayer-milestone-verifier/gh-pages/index.html
+- Contract: 0x3d70df8D7343Baa6A1A151EFaaBd6365dff5f67d on GenLayer Studionet
+  (chain 61999), source at contract/milestone_verifier.py, record in
+  docs/DEPLOYED.md.
 
 What is included: Intelligent Contract with pinned runner, static frontend
 with no build step, 11 contract unit tests and 7 workflow logic tests, all
