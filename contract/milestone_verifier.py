@@ -1,3 +1,4 @@
+# v0.1.0
 # { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
 import json
 from genlayer import *
@@ -121,13 +122,13 @@ class MilestoneVerifier(gl.Contract):
             "inconclusive": int(self.total_inconclusive),
         })
 
-    def _get(self, milestone_id: u256) -> dict:
+    def _get(self, milestone_id: u256):
         key = str(int(milestone_id))
         if key not in self.milestones:
             raise gl.vm.UserError("milestone not found")
         return json.loads(self.milestones[key])
 
-    def _save(self, milestone_id: u256, record: dict) -> None:
+    def _save(self, milestone_id: u256, record):
         self.milestones[str(int(milestone_id))] = json.dumps(record)
 
     def _clean(self, value: str, limit: int, field: str) -> str:
