@@ -1,0 +1,10 @@
+date: 2026-12-16T10:43:58Z
+host: codespaces-a713e6 cores: 4
+Python 3.12.16
+.devcontainer/proof.sh: line 8: pip: command not found
+pip exit: 0
+.devcontainer/proof.sh: line 10: /home/vscode/.local/bin/strix: No such file or directory
+strix exit: 0
+.devcontainer/proof.sh: line 12: docker: command not found
+docker exit: 127
+.devcontainer/proof.sh: line 14: docker: command not found
