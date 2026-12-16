@@ -1,0 +1,12 @@
+date: 2026-12-16T10:57:09Z
+host: codespaces-676fd4 cores: 4
+Python 3.12.16
+/usr/bin/python3: No module named pip
+.devcontainer/proof.sh: line 10: pipx: command not found
+pipx exit: 127
+.devcontainer/proof.sh: line 12: strix: command not found
+strix exit: 127
+.devcontainer/proof.sh: line 14: docker: command not found
+docker exit: 127
+.devcontainer/proof.sh: line 16: docker: command not found
+hello exit: 127
